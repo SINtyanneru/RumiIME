@@ -20,20 +20,9 @@ fi
 case "$OS" in
 Linux)
 	echo "== fcitx5 addon =="
-	if command -v cmake >/dev/null 2>&1; then
-		PREFIX_ARG=""
-		if [ -n "$FCITX5_PREFIX" ]; then
-			PREFIX_ARG="-DCMAKE_PREFIX_PATH=$FCITX5_PREFIX"
-		fi
-		cmake -S wrapper/fcitx5 -B wrapper/fcitx5/build \
-			-DCMAKE_BUILD_TYPE=Release \
-			-DCMAKE_INSTALL_PREFIX="$DIST/fcitx5" $PREFIX_ARG >/dev/null
-		cmake --build wrapper/fcitx5/build -j4 >/dev/null
-		cmake --install wrapper/fcitx5/build >/dev/null
-		echo "dist/fcitx5/ に配置したよ"
-	else
-		echo "cmake が無いので fcitx5 は飛ばすよ"
-	fi
+	PREFIX=$DIST/fcitx5 FCITX5_PREFIX=${FCITX5_PREFIX:-/usr} BUILD_TYPE=Release \
+		./wrapper/fcitx5/build.sh
+	echo "dist/fcitx5/ に配置したよ"
 
 	echo "== ibus engine =="
 	(cd wrapper/ibus && cargo build --release)

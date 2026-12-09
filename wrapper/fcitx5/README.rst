@@ -42,14 +42,12 @@ inherited, so core diagnostics appear in the fcitx5 log.
 Build and install
 -----------------
 
-Dependencies (Debian/Ubuntu): ``cmake``, ``g++``, ``libfcitx5core-dev``,
+Dependencies (Debian/Ubuntu): ``g++``, ``libfcitx5core-dev``,
 ``libfcitx5utils-dev`` (C++20 required by recent Fcitx5 headers).
 
 .. code-block:: sh
 
-	cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-	cmake --build build
-	cmake --install build --prefix ~/.local   #or a system prefix with sudo
+	./build.sh   #PREFIX=~/.local BUILD_TYPE=Release が既定
 
 This installs ``lib/fcitx5/rumiime.so``, ``share/fcitx5/addon/rumiime.conf``
 and ``share/fcitx5/inputmethod/rumiime.conf``. Restart fcitx5 and add
@@ -83,7 +81,7 @@ Verification status
 
 Verified in the build VM (2026-12-09):
 
-- Full CMake build of ``rumiime.so`` against real Fcitx5 5.1.25 headers
+- Full build of ``rumiime.so`` against real Fcitx5 5.1.25 headers
   and libraries (Ubuntu .debs extracted under
   ``~/workspace/tools/fcitx5dev/root``, since the VM has no fcitx5 dev
   packages installed). Install layout and the exported

@@ -27,15 +27,12 @@ CORE=$ROOT/core/target/debug/rumi-ime-core
 python3 tools/core_smoke_test.py "$CORE"
 
 echo "== fcitx5 addon (debug) =="
-PREFIX_ARG=""
+FCITX5_PREFIX_VALUE=/usr
 if [ -n "$FCITX5_ROOT" ]; then
-	PREFIX_ARG="-DCMAKE_PREFIX_PATH=$FCITX5_ROOT/usr"
+	FCITX5_PREFIX_VALUE=$FCITX5_ROOT/usr
 fi
-cmake -S wrapper/fcitx5 -B wrapper/fcitx5/build-debug \
-	-DCMAKE_BUILD_TYPE=Debug \
-	-DCMAKE_INSTALL_PREFIX="$TESTROOT/prefix" $PREFIX_ARG >/dev/null
-cmake --build wrapper/fcitx5/build-debug -j4 >/dev/null
-cmake --install wrapper/fcitx5/build-debug >/dev/null
+PREFIX=$TESTROOT/prefix FCITX5_PREFIX=$FCITX5_PREFIX_VALUE BUILD_TYPE=Debug \
+	./wrapper/fcitx5/build.sh
 
 if [ -n "$FCITX5_ROOT" ]; then
 	FCITX5_BIN=$FCITX5_ROOT/usr/bin/fcitx5
