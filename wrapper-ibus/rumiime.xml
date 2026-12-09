@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component>
+	<name>org.freedesktop.IBus.RumiIME</name>
+	<description>Rumi IME</description>
+	<exec>/usr/libexec/ibus-engine-rumiime --ibus</exec>
+	<version>0.1.0</version>
+	<author>RumiShistem LLC</author>
+	<license>MIT</license>
+	<homepage>https://github.com/Rumisystem-github/RumiIME</homepage>
+	<textdomain>rumiime</textdomain>
+	<engines>
+		<engine>
+			<name>rumiime</name>
+			<language>ja</language>
+			<license>MIT</license>
+			<author>RumiShistem LLC</author>
+			<icon>input-keyboard</icon>
+			<layout>jp</layout>
+			<longname>Rumi IME</longname>
+			<description>Rumi IME (romaji input, conversion in progress)</description>
+			<rank>50</rank>
+		</engine>
+	</engines>
+</component>
