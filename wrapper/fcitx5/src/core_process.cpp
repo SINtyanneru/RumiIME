@@ -1,5 +1,7 @@
 #include "core_process.h"
 
+#include <fcitx-utils/log.h>
+
 #include <cerrno>
 #include <csignal>
 #include <cstring>
@@ -142,6 +144,7 @@ bool CoreProcess::ensureStarted() {
 		}
 	}
 	if (spawn() == false) {
+		FCITX_WARN() << "rumiime: failed to spawn core: " << corePath();
 		markDead();
 		return false;
 	}
@@ -149,11 +152,13 @@ bool CoreProcess::ensureStarted() {
 		"{\"type\":\"hello\",\"protocol\":1,\"platform\":\"fcitx5\","
 		"\"wrapper\":\"rumiime-fcitx5 0.1.0\"}";
 	if (writeFrame(hello) == false) {
+		FCITX_WARN() << "rumiime: failed to write hello to core";
 		markDead();
 		return false;
 	}
 	std::string payload;
 	if (readFrame(payload, kHelloTimeoutMs) == false) {
+		FCITX_WARN() << "rumiime: no hello_ack from core (died or timed out)";
 		markDead();
 		return false;
 	}
@@ -167,10 +172,12 @@ bool CoreProcess::ensureStarted() {
 	if (type == nullptr || type->asString() != "hello_ack" ||
 		protocol == nullptr || protocol->asInt() != 1) {
 		//Protocol mismatch: refuse and fall back to pass-through.
+		FCITX_WARN() << "rumiime: protocol mismatch in hello_ack: " << payload;
 		markDead();
 		return false;
 	}
 	everFailed_ = false;
+	FCITX_INFO() << "rumiime: core started: " << corePath();
 	return true;
 }
 
