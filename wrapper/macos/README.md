@@ -18,12 +18,12 @@ Requires Xcode Command Line Tools (`xcode-select --install`).
 
 ```sh
 #build the core first (optional but recommended; it gets bundled)
-(cd ../core && cargo build --release)
+(cd ../../core && cargo build --release)
 
 ./build.sh
 ```
 
-This produces `RumiIME.app`. If `../core/target/release/rumi-ime-core`
+This produces `RumiIME.app`. If `../../core/target/release/rumi-ime-core`
 exists, it is copied into `RumiIME.app/Contents/Resources/`.
 
 ## Install

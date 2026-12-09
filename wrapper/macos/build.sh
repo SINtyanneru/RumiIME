@@ -15,13 +15,13 @@ cp Info.plist "$APP/Contents/Info.plist"
 cp en.lproj/InfoPlist.strings "$APP/Contents/Resources/en.lproj/InfoPlist.strings"
 cp ja.lproj/InfoPlist.strings "$APP/Contents/Resources/ja.lproj/InfoPlist.strings"
 
-CORE=../core/target/release/rumi-ime-core
+CORE=../../core/target/release/rumi-ime-core
 if [ -x "$CORE" ]; then
 	cp "$CORE" "$APP/Contents/Resources/rumi-ime-core"
 	echo "bundled core: $CORE"
 else
 	echo "core not found at $CORE"
-	echo "build it with: (cd ../core && cargo build --release)"
+	echo "build it with: (cd ../../core && cargo build --release)"
 	echo "or set RUMI_IME_CORE / put rumi-ime-core on PATH"
 fi
 

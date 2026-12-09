@@ -50,7 +50,7 @@ cmake --install build --prefix ~/.local   #or a system prefix with sudo
 This installs `lib/fcitx5/rumiime.so`, `share/fcitx5/addon/rumiime.conf`
 and `share/fcitx5/inputmethod/rumiime.conf`. Restart fcitx5 and add
 "Rumi IME" in `fcitx5-configtool`. Put the core binary where the lookup
-above finds it, e.g. build `../core` and copy `rumi-ime-core` to
+above finds it, e.g. build `../../core` and copy `rumi-ime-core` to
 `~/.local/lib/rumi-ime/`.
 
 ## Tests
@@ -62,7 +62,7 @@ respawn):
 
 ```sh
 g++ -std=c++20 -o /tmp/test_core_process tests/test_core_process.cpp src/core_process.cpp
-RUMI_IME_CORE=../core/target/debug/rumi-ime-core /tmp/test_core_process
+RUMI_IME_CORE=../../core/target/debug/rumi-ime-core /tmp/test_core_process
 ```
 
 `tests/test_timeout.cpp` with `tests/slow_core.sh` verifies that a core
