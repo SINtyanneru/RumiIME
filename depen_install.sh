@@ -27,7 +27,9 @@ if command -v apt-get >/dev/null 2>&1; then
 		libfcitx5config-dev \
 		fcitx5 \
 		dbus \
-		xvfb
+		xvfb \
+		python3 \
+		python3-pip
 elif command -v dnf >/dev/null 2>&1; then
 	echo "== dnfパッケージを入れるよ =="
 	$SUDO dnf install -y gcc-c++ pkgconf-pkg-config fcitx5-devel fcitx5 dbus-daemon xorg-x11-server-Xvfb
@@ -54,7 +56,7 @@ echo "== Pythonテスト用ライブラリ (debug.sh用) =="
 if python3 -c "import dbus_next" 2>/dev/null; then
 	echo "dbus-next は入ってるよ"
 else
-	pip3 install --user dbus-next || pip3 install --break-system-packages dbus-next
+	pip3 install --break-system-packages dbus-next
 fi
 
 echo "== 確認 =="
