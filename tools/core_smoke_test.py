@@ -30,19 +30,19 @@ def main():
 			"keycode": 0, "text": ch, "modifiers": [], "state": "press"})
 		result = recv()
 		assert result["consumed"] is True, result
-	assert result["actions"][0]["text"] == "rumi", result
+	assert result["actions"][0]["text"] == "るみ", result
 
 	i += 1
 	send({"type": "key", "id": i, "session": "s1", "keysym": 0xFF08,
 		"keycode": 0, "text": "", "modifiers": [], "state": "press"})
 	result = recv()
-	assert result["actions"][0]["text"] == "rum", result
+	assert result["actions"][0]["text"] == "る", result
 
 	i += 1
 	send({"type": "key", "id": i, "session": "s1", "keysym": 0xFF0D,
 		"keycode": 0, "text": "", "modifiers": [], "state": "press"})
 	result = recv()
-	assert result["actions"][0] == {"type": "commit", "text": "rum"}, result
+	assert result["actions"][0] == {"type": "commit", "text": "る"}, result
 
 	send({"type": "shutdown"})
 	p.wait(timeout=5)

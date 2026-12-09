@@ -19,6 +19,8 @@ CAPABILITY = (1 << 1) | (1 << 4)
 KEY_SEQUENCE = [
 	(0x6B, 45, "k"),
 	(0x61, 38, "a"),
+	(0x6E, 57, "n"),
+	(0x69, 31, "i"),
 	(0xFF08, 22, "BackSpace"),
 	(0xFF0D, 36, "Return"),
 ]
@@ -89,8 +91,8 @@ async def main():
 	preedit_seen = any(name in ("UpdatePreedit", "UpdateFormattedPreedit") for name, _ in events)
 	print(f"preedit signal seen: {preedit_seen}")
 	print(f"committed: {committed}")
-	if committed == ["k"]:
-		print("PASS: ka -> BackSpace -> k を確定できたよ")
+	if committed == ["か"]:
+		print("PASS: kani -> かに -> BackSpace -> か を確定できたよ")
 		return 0
 	print("FAIL: 期待した確定文字列にならなかったよ")
 	return 1
