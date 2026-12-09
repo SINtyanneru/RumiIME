@@ -2,3 +2,5 @@ target/
 build/
 *.app/
 .DS_Store
+build/
+dist/
