@@ -8,7 +8,7 @@
 #include "json_min.h"
 
 //Owns the rumi-ime-core child process and speaks the framed JSON stdio
-//protocol described in ../../PROTOCOL.md. All calls are synchronous and
+//protocol described in ../../PROTOCOL.rst. All calls are synchronous and
 //bounded by a timeout; on timeout or EOF the core is treated as dead and
 //the caller falls back to pass-through.
 namespace rumiime {
