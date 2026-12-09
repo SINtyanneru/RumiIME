@@ -32,6 +32,12 @@ else
 	LIBS="-L$FCITX5_PREFIX/lib/x86_64-linux-gnu -lFcitx5Core -lFcitx5Utils -lFcitx5Config"
 fi
 
+if [ ! -f "$FCITX5_PREFIX/include/Fcitx5/Core/fcitx/addonfactory.h" ]; then
+	echo "fcitx5の開発ヘッダーが見つからないよ（$FCITX5_PREFIX/include/Fcitx5/Core/fcitx/addonfactory.h）"
+	echo "リポジトリ直下の depen_install.sh を実行して開発環境を用意してね"
+	exit 1
+fi
+
 mkdir -p build
 echo "rumiime.so をビルド中 ($BUILD_TYPE)"
 $CXX -std=c++20 $OPT -fPIC -shared -Wall \
