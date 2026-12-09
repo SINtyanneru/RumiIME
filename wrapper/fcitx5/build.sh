@@ -2,6 +2,7 @@
 #Fcitx5アドオンのビルド（CMake不使用、g++直叩き）
 #環境変数:
 #  PREFIX         インストール先（既定: ~/.local）
+#  LIBDIR         ライブラリ配置先（既定: $PREFIX/lib。システム入れるなら /usr/lib/x86_64-linux-gnu）
 #  BUILD_TYPE     Debug / Release（既定: Release）
 #  FCITX5_PREFIX  fcitx5のprefix（展開した一式を使うとき。既定: /usr）
 #  CXX            C++コンパイラ（既定: g++）
@@ -9,6 +10,7 @@ set -e
 cd "$(dirname "$0")"
 
 PREFIX=${PREFIX:-$HOME/.local}
+LIBDIR=${LIBDIR:-$PREFIX/lib}
 BUILD_TYPE=${BUILD_TYPE:-Release}
 FCITX5_PREFIX=${FCITX5_PREFIX:-/usr}
 CXX=${CXX:-g++}
@@ -47,8 +49,8 @@ $CXX -std=c++20 $OPT -fPIC -shared -Wall \
 	$LIBS
 
 echo "$PREFIX へインストール中"
-mkdir -p "$PREFIX/lib/fcitx5" "$PREFIX/share/fcitx5/addon" "$PREFIX/share/fcitx5/inputmethod"
-cp build/rumiime.so "$PREFIX/lib/fcitx5/"
+mkdir -p "$LIBDIR/fcitx5" "$PREFIX/share/fcitx5/addon" "$PREFIX/share/fcitx5/inputmethod"
+cp build/rumiime.so "$LIBDIR/fcitx5/"
 cp data/rumiime-addon.conf "$PREFIX/share/fcitx5/addon/rumiime.conf"
 cp data/rumiime.conf "$PREFIX/share/fcitx5/inputmethod/rumiime.conf"
-echo "完了: $PREFIX/lib/fcitx5/rumiime.so"
+echo "完了: $LIBDIR/fcitx5/rumiime.so"
